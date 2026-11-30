@@ -1,11 +1,14 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { HOME_COPY, type Lang } from '@/config/home'
 import { formatPeriod } from '@/lib/experience/format'
 import { contact } from '@/data'
+import GlowBackground from '@/components/site/GlowBackground'
+import SiteFooter from '@/components/site/SiteFooter'
+import ProjectCard from '@/components/projects/ProjectCard'
+import type { ProjectCardData } from '@/lib/project-card-types'
 
 export type HomeData = {
   experience: {
@@ -26,17 +29,7 @@ export type HomeData = {
   }[]
   latestCert: { name: string; issuer: string; date: string } | null
   statsPill: string | null
-  projects: {
-    slug: string
-    title: Record<Lang, string>
-    desc: Record<Lang, string>
-    label: Record<Lang, string>
-    meta: string
-    bg: string
-    fg: string
-    tags: string[]
-    icon: { image: string } | { text: string } | null
-  }[]
+  projects: ProjectCardData[]
 }
 
 const SECTIONS = [
@@ -309,14 +302,7 @@ export default function HomeView({ data }: { data: HomeData }) {
       className="relative min-h-screen overflow-hidden bg-[#fbfafd] text-[#111114]"
       style={{ fontFamily: "var(--font-inter), var(--font-sans), 'Hiragino Sans', sans-serif" }}
     >
-      <div className="hl-fluid" aria-hidden="true">
-        <div className="hl-blob hl-b1" />
-        <div className="hl-blob hl-b2" />
-        <div className="hl-blob hl-b5" />
-        <div className="hl-blob hl-b6" />
-        <div className="hl-blob hl-b7" />
-      </div>
-      <div className="hl-grid" aria-hidden="true" />
+      <GlowBackground />
 
       <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 gap-8 px-4 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-12">
         <header className="flex flex-col justify-center pt-10 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-y-auto lg:py-16">
@@ -607,67 +593,18 @@ export default function HomeView({ data }: { data: HomeData }) {
             <h3 className="text-xs font-bold tracking-[.14em] text-[#6d28d9]">PROJECTS</h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {data.projects.map((p) => (
-                <Link
+                <ProjectCard
                   key={p.slug}
-                  href={`/projects/${p.slug}`}
-                  className="hl-card flex flex-col overflow-hidden rounded-[20px] border border-[rgba(17,17,20,.08)] bg-white/85 hover:text-[#111114]"
-                >
-                  <div
-                    className="relative box-border flex h-[150px] items-end p-4"
-                    style={{
-                      backgroundColor: p.bg,
-                      backgroundImage:
-                        'linear-gradient(rgba(17,17,20,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,20,.06) 1px,transparent 1px)',
-                      backgroundSize: '24px 24px',
-                    }}
-                  >
-                    <span
-                      className="flex items-center gap-3 text-[26px] font-extrabold tracking-[-0.03em]"
-                      style={{ color: p.fg }}
-                    >
-                      {p.icon && 'image' in p.icon ? (
-                        <Image
-                          src={p.icon.image}
-                          alt=""
-                          width={40}
-                          height={40}
-                          className="h-10 w-10 object-contain"
-                        />
-                      ) : p.icon ? (
-                        <span aria-hidden="true">{p.icon.text}</span>
-                      ) : null}
-                      {p.label[lang]}
-                    </span>
-                    {p.meta ? (
-                      <span
-                        className="absolute top-3.5 right-3.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] text-[#33334a]"
-                        style={mono}
-                      >
-                        {p.meta}
-                      </span>
-                    ) : null}
-                  </div>
-                  <div className="flex flex-1 flex-col gap-2.5 px-5 pt-5 pb-[22px]">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-[17px] font-bold">{p.title[lang]}</span>
-                      <ArrowUpRight size={16} />
-                    </div>
-                    <p className="flex-1 text-[13.5px] leading-[1.75] text-[#55556a]">
-                      {p.desc[lang]}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {p.tags.map((tg) => (
-                        <span
-                          key={tg}
-                          className="rounded-md bg-[#f3f0fa] px-[9px] py-1 text-[11px] text-[#4c3a8a]"
-                          style={mono}
-                        >
-                          {tg}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </Link>
+                  slug={p.slug}
+                  title={p.title[lang]}
+                  desc={p.desc[lang]}
+                  label={p.label[lang]}
+                  meta={p.meta}
+                  bg={p.bg}
+                  fg={p.fg}
+                  tags={p.tags}
+                  icon={p.icon}
+                />
               ))}
             </div>
           </section>
@@ -687,92 +624,7 @@ export default function HomeView({ data }: { data: HomeData }) {
         </main>
       </div>
 
-      <footer className="relative border-t border-[rgba(17,17,20,.08)] bg-white/60">
-        <div className="mx-auto box-border flex max-w-[1240px] flex-col gap-9 px-4 pt-12 pb-8 sm:px-8 lg:px-12">
-          <div className="flex flex-wrap items-start justify-between gap-10">
-            <div className="flex items-center gap-3.5">
-              <Image src="/logo-mark.svg" alt="" width={44} height={44} />
-              <div>
-                <div className="text-lg font-extrabold">
-                  hosokawa<span className="text-[#6d28d9]">.lab</span>
-                </div>
-                <div className="mt-0.5 text-[13px] text-[#55556a]">{t.footTag}</div>
-              </div>
-            </div>
-            <nav aria-label="Footer" className="flex flex-wrap gap-7 text-sm font-medium">
-              <a href="#about" className="hover:text-[#6d28d9]">
-                About
-              </a>
-              <a href="#experience" className="hover:text-[#6d28d9]">
-                Experience
-              </a>
-              <a href="#certs" className="hover:text-[#6d28d9]">
-                Certifications
-              </a>
-              <a href="#projects" className="hover:text-[#6d28d9]">
-                Projects
-              </a>
-              <a href="#contact" className="hover:text-[#6d28d9]">
-                Contact
-              </a>
-            </nav>
-            <div className="flex gap-2">
-              {[
-                {
-                  href: contact.github,
-                  label: 'GitHub',
-                  external: true,
-                  path: (
-                    <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
-                  ),
-                },
-                {
-                  href: `mailto:${contact.email}`,
-                  label: 'Email',
-                  external: false,
-                  path: (
-                    <>
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <path d="m3 7 9 6 9-6" />
-                    </>
-                  ),
-                },
-                {
-                  href: '#about',
-                  label: 'Back to top',
-                  external: false,
-                  path: <path d="M12 19V5m-6 6 6-6 6 6" />,
-                },
-              ].map((b) => (
-                <a
-                  key={b.label}
-                  href={b.href}
-                  aria-label={b.label}
-                  {...(b.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="box-border flex h-11 w-11 items-center justify-center rounded-[10px] border border-[rgba(17,17,20,.12)] bg-white hover:text-[#6d28d9]"
-                >
-                  <svg
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    {b.path}
-                  </svg>
-                </a>
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-wrap justify-between gap-4 border-t border-[rgba(17,17,20,.08)] pt-5 text-xs text-[#6b6b80]">
-            <span>© {new Date().getFullYear()} Hosokawa. All rights reserved.</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter tagline={t.footTag} />
     </div>
   )
 }

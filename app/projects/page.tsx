@@ -1,40 +1,40 @@
-import Link from 'next/link'
+import type { Metadata } from 'next'
+import ProjectCard from '@/components/projects/ProjectCard'
 import { getMergedProjects } from '@/lib/posts'
+import { toProjectCard } from '@/lib/project-cards'
+
+export const metadata: Metadata = { title: 'Projects' }
 
 export default async function ProjectsPage() {
-  const projects = await getMergedProjects()
+  const projects = (await getMergedProjects()).map(toProjectCard)
 
   return (
-    <div>
-      <div className="mb-9">
-        <h1 className="text-ink-950 mb-1.5 text-2xl font-black tracking-tight sm:text-3xl">
-          Projects
+    <main className="mx-auto box-border max-w-[1100px] px-4 pt-12 pb-24 sm:px-8">
+      <div className="flex max-w-[640px] flex-col gap-3">
+        <span className="text-xs font-bold tracking-[.14em] text-[#6d28d9]">PROJECTS</span>
+        <h1 className="text-[36px] leading-[1.15] font-extrabold tracking-[-0.035em] sm:text-[48px]">
+          成果物
         </h1>
-        <p className="text-ink-600 text-sm">学習中に制作したプロジェクトや個人開発の成果物です。</p>
+        <p className="text-[15px] leading-[1.8] text-[#55556a]">
+          学習中に制作したプロジェクトや個人開発の成果物です。
+        </p>
       </div>
-
-      <div className="flex flex-col gap-4">
-        {projects.map((project) => (
-          <Link
-            key={project.slug}
-            href={`/projects/${project.slug}`}
-            className="border-surface-200 bg-surface-0 block rounded-2xl border p-5 shadow-[0_20px_40px_-16px_rgba(16,14,24,0.1)] transition hover:-translate-y-0.5"
-          >
-            <h2 className="text-ink-950 mb-1.5 text-base font-bold">{project.title}</h2>
-            <p className="text-ink-600 mb-3 text-sm leading-relaxed">{project.description}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="bg-surface-50 text-ink-600 rounded-full px-2.5 py-0.5 text-xs"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </Link>
+      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {projects.map((p) => (
+          <ProjectCard
+            key={p.slug}
+            slug={p.slug}
+            title={p.title.ja}
+            desc={p.desc.ja}
+            label={p.label.ja}
+            meta={p.meta}
+            bg={p.bg}
+            fg={p.fg}
+            tags={p.tags}
+            icon={p.icon}
+          />
         ))}
       </div>
-    </div>
+    </main>
   )
 }

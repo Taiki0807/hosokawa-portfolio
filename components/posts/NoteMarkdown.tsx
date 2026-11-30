@@ -5,13 +5,16 @@ import { renderMarkdown } from '@/lib/markdown/render'
 export default function NoteMarkdown({
   markdown,
   className = '',
+  prose = proseClassName,
 }: {
   markdown: string
   className?: string
+  /** 本文の見た目（既定は従来の記事） */
+  prose?: string
 }) {
   return (
     <div
-      className={`${proseClassName} md-note ${className}`}
+      className={`${prose} md-note ${className}`}
       dangerouslySetInnerHTML={{ __html: renderMarkdown(markdown) }}
     />
   )
