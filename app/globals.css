@@ -372,3 +372,18 @@ body {
   outline: 2px solid #a86cff;
   outline-offset: 1px;
 }
+
+/* ---- 履歴書（/cv）を印刷・PDF に保存するとき ---- */
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+@media print {
+  .hl-fluid,
+  .hl-grid {
+    display: none;
+  }
+  body {
+    background: #fff;
+  }
+}

@@ -60,13 +60,46 @@ test('ホームは日本語と英語を切り替えられ、選んだ言語を�
   await expect(page.getByRole('heading', { level: 2, name: /初めまして/ })).toBeVisible()
 })
 
-test('履歴書 CSV をダウンロードできる', async ({ page }) => {
+test('履歴書は管理画面で編集でき、/cv に職歴の箇条書き・学歴と一緒に出る', async ({
+  page,
+  ownerContext,
+}) => {
+  void ownerContext
+  await page.goto('/admin/cv')
+  await expect(page.getByLabel('名前')).toHaveValue('Hosokawa')
+  await page.getByLabel('肩書き（任意）').fill('E2E Engineer')
+  await page.getByRole('button', { name: '＋ 学歴を追加' }).click()
+  await page.getByLabel('学校名').fill('E2E 大学')
+  await page.getByLabel('期間（任意）').fill('2016 – 2020')
+  await page.getByRole('button', { name: '＋ リンクを追加' }).click()
+  await page.getByLabel('表示する文字').last().fill('悪いリンク')
+  await page.getByLabel('URL（https:// か mailto:）').last().fill('javascript:alert(1)')
+  await page.getByRole('button', { name: '変更を保存' }).click()
+  await expect(page.getByText('https:// か mailto: で始まるURLを入れてください')).toBeVisible()
+  await page.getByRole('button', { name: 'リンク「悪いリンク」を削除' }).click()
+  await page.getByRole('button', { name: '変更を保存' }).click()
+  await expect(page.getByText('保存しました。')).toBeVisible()
+
+  await page.goto('/admin/experience')
+  const first = page.locator('section').filter({ hasText: '業務システムエンジニア' }).first()
+  await first.getByLabel('勤務地（任意）').fill('東京')
+  await first
+    .getByLabel('やったこと（1行に1つ・任意）')
+    .fill('- 受発注の画面を担当\n- テストを整備')
+  await page.getByRole('button', { name: '変更を保存' }).first().click()
+  await expect(page.getByText('保存しました。')).toBeVisible()
+
+  // ホームの「履歴書」から開ける
   await page.goto('/')
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByRole('button', { name: '履歴書 CSV' }).click(),
-  ])
-  expect(download.suggestedFilename()).toBe('hosokawa_resume_ja.csv')
+  await page.getByRole('link', { name: '履歴書' }).click()
+  // 開発サーバーは初回に /cv をコンパイルするので待つ
+  await expect(page).toHaveURL(/\/cv$/, { timeout: 30_000 })
+  await expect(page.getByRole('heading', { name: 'Hosokawa', level: 1 })).toBeVisible()
+  await expect(page.getByText('E2E Engineer')).toBeVisible()
+  await expect(page.getByText('受発注の画面を担当')).toBeVisible()
+  await expect(page.getByText('E2E 大学')).toBeVisible()
+  await expect(page.getByRole('link', { name: '悪いリンク' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'PDFで保存' })).toBeVisible()
 })
 
 test('職務経歴を管理画面で追加・並べ替えすると、ホームに期間と会社名つきで出る', async ({

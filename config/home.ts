@@ -8,7 +8,7 @@ export const HOME_COPY = {
     role: 'Full-stack Engineer · Tokyo',
     lead: '日々新しい技術を追いかけながら学び続けるエンジニアです。Next.js、クラウド、競技プログラミングを学習中。',
     talk: '問い合わせる',
-    resume: '履歴書 CSV',
+    resume: '履歴書',
     cardSub: 'Full-stack Engineer · Tokyo',
     latestCert: 'Latest certification',
     hello: '初めまして、\nHosokawaです。',
@@ -30,19 +30,12 @@ export const HOME_COPY = {
     sending: '送信しています…',
     sent: '送信しました。ありがとうございます！',
     sendError: '送信に失敗しました。時間をおいて再度お試しください。',
-    footTag: '幅広い知識を掛け合わせるエンジニア',
-    csvSections: {
-      experience: '職務経歴',
-      skill: 'スキル',
-      cert: '資格',
-      project: 'プロジェクト',
-    },
   },
   en: {
     role: 'Full-stack Engineer · Tokyo',
     lead: 'An engineer who keeps learning by chasing new technologies. Currently studying Next.js, cloud and competitive programming.',
     talk: "Let's Talk",
-    resume: 'Resume CSV',
+    resume: 'Resume',
     cardSub: 'Full-stack Engineer · Tokyo',
     latestCert: 'Latest certification',
     hello: "Hi, I'm\nHosokawa.",
@@ -64,13 +57,6 @@ export const HOME_COPY = {
     sending: 'Sending…',
     sent: 'Sent. Thank you!',
     sendError: 'Could not send. Please try again later.',
-    footTag: 'An engineer who combines broad knowledge',
-    csvSections: {
-      experience: 'Experience',
-      skill: 'Skill',
-      cert: 'Certification',
-      project: 'Project',
-    },
   },
 } as const
 

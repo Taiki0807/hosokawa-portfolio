@@ -68,8 +68,38 @@ export const experiences = sqliteTable('experience', {
     .$type<string[]>()
     .notNull()
     .default(sql`'[]'`),
+  // 履歴書（/cv）だけに出す：勤務地と、やったことの箇条書き
+  location: text('location').notNull().default(''),
+  bullets: text('bullets', { mode: 'json' })
+    .$type<string[]>()
+    .notNull()
+    .default(sql`'[]'`),
   sort: integer('sort').notNull().default(0),
   ...timestamps,
+})
+
+// ============================================
+// 履歴書（/cv）の見出し・自己紹介・連絡先・学歴。1 行だけ持つ（id = 1）
+// ============================================
+
+export type CvLink = { label: string; href: string }
+export type CvEducation = { school: string; detail: string; period: string }
+
+export const cvProfile = sqliteTable('cv_profile', {
+  id: integer('id').primaryKey(),
+  name: text('name').notNull().default(''),
+  headline: text('headline').notNull().default(''),
+  location: text('location').notNull().default(''),
+  summary: text('summary').notNull().default(''),
+  links: text('links', { mode: 'json' })
+    .$type<CvLink[]>()
+    .notNull()
+    .default(sql`'[]'`),
+  education: text('education', { mode: 'json' })
+    .$type<CvEducation[]>()
+    .notNull()
+    .default(sql`'[]'`),
+  updatedAt: text('updated_at').notNull().$defaultFn(now).$onUpdateFn(now),
 })
 
 // ============================================

@@ -4,6 +4,7 @@ import journal from '../drizzle/meta/_journal.json'
 export const CACHE_TAGS = {
   skills: 'skills',
   experience: 'experience',
+  cv: 'cv',
   posts: 'posts',
 } as const
 

@@ -22,6 +22,12 @@ export const experienceItemSchema = z
     descJa: text(600),
     descEn: text(600),
     tags: z.array(z.string().trim().min(1).max(30)).max(12).default([]),
+    // 履歴書（/cv）だけに出す
+    location: text(60),
+    bullets: z
+      .array(z.string().trim().min(1).max(200, '箇条書きは1行200文字以内にしてください'))
+      .max(12, '箇条書きは12行までにしてください')
+      .default([]),
   })
   .refine((v) => !v.endOn || v.startOn, {
     message: '終了を入れるときは開始も入力してください',
@@ -46,4 +52,12 @@ export function splitTags(value: string): string[] {
         .filter(Boolean)
     ),
   ]
+}
+
+/** 1 行に 1 つ（空行と行頭の「- 」「・」は除く） */
+export function splitLines(value: string): string[] {
+  return value
+    .split('\n')
+    .map((l) => l.replace(/^\s*(?:[-*・]\s*)?/, '').trim())
+    .filter(Boolean)
 }

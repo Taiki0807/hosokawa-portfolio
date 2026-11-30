@@ -57,6 +57,13 @@
       "when": 1796015361290,
       "tag": "0007_experience",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796017428756,
+      "tag": "0008_cv",
+      "breakpoints": true
     }
   ]
 }
