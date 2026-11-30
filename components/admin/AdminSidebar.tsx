@@ -11,6 +11,7 @@ const GROUPS: { label?: string; items: Item[] }[] = [
     label: 'コンテンツ',
     items: [
       { href: '/admin/works', label: '成果物・ブログ' },
+      { href: '/admin/cv', label: '履歴書' },
       { href: '/admin/experience', label: '職務経歴' },
       { href: '/admin/skills', label: 'スキル・資格' },
     ],

@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { HOME_COPY, type Lang } from '@/config/home'
 import { formatPeriod } from '@/lib/experience/format'
@@ -58,65 +59,6 @@ function ArrowUpRight({ size = 14 }: { size?: number }) {
       <path d="M7 17 17 7M8 7h9v9" />
     </svg>
   )
-}
-
-/** 履歴書 CSV（Excel で文字化けしないよう BOM 付き UTF-8） */
-function downloadResumeCsv(lang: Lang, data: HomeData) {
-  const t = HOME_COPY[lang]
-  const q = (v: string) => `"${v.replace(/"/g, '""')}"`
-  const rows: string[][] = [['Section', 'Title', 'Organization', 'Period', 'Details']]
-  rows.push([
-    'Profile',
-    'Hosokawa',
-    '',
-    '',
-    `${t.role} / ${contact.email} / ${contact.github.replace('https://', '')}`,
-  ])
-  for (const e of data.experience) {
-    rows.push([
-      t.csvSections.experience,
-      e.title[lang],
-      e.org?.[lang] ?? '',
-      formatPeriod(e.startOn, e.endOn, t.present) ?? '',
-      `${e.desc[lang]} (${e.tags.join(', ')})`,
-    ])
-  }
-  for (const s of data.skills) {
-    rows.push([
-      t.csvSections.skill,
-      s.name,
-      s.practical ? t.practical : t.learning,
-      '',
-      s.description,
-    ])
-  }
-  for (const c of data.certs) {
-    rows.push([
-      t.csvSections.cert,
-      c.name,
-      c.professional ? 'PROFESSIONAL' : 'ASSOCIATE',
-      c.date,
-      c.credentialUrl ?? '',
-    ])
-  }
-  for (const p of data.projects) {
-    rows.push([
-      t.csvSections.project,
-      p.title[lang],
-      '',
-      '',
-      `${p.desc[lang]} (${p.tags.join(', ')})`,
-    ])
-  }
-  const csv = '﻿' + rows.map((r) => r.map(q).join(',')).join('\r\n')
-  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `hosokawa_resume_${lang}.csv`
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 type FormState = { name: string; email: string; subject: string; message: string; website: string }
@@ -345,10 +287,9 @@ export default function HomeView({ data }: { data: HomeData }) {
                 {t.talk}
                 <ArrowUpRight />
               </a>
-              <button
-                type="button"
-                onClick={() => downloadResumeCsv(lang, data)}
-                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-[rgba(17,17,20,.15)] bg-white/85 px-5 text-sm font-semibold text-[#111114]"
+              <Link
+                href="/cv"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[rgba(17,17,20,.15)] bg-white/85 px-5 text-sm font-semibold text-[#111114]"
               >
                 <svg
                   width="15"
@@ -361,10 +302,11 @@ export default function HomeView({ data }: { data: HomeData }) {
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" />
+                  <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                  <path d="M14 3v6h6M8 13h8M8 17h5" />
                 </svg>
                 {t.resume}
-              </button>
+              </Link>
             </div>
 
             <nav aria-label="Sections" className="mt-7 hidden flex-col gap-3.5 lg:flex">

@@ -22,6 +22,8 @@ export default async function ExperienceAdminPage() {
           descJa: r.descJa,
           descEn: r.descEn,
           tags: r.tags.join(', '),
+          location: r.location,
+          bullets: r.bullets.join('\n'),
         }))}
       />
     </>

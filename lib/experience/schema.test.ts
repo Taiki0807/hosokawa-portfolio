@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { formatPeriod } from './format'
-import { experienceItemSchema, splitTags } from './schema'
+import { experienceItemSchema, splitLines, splitTags } from './schema'
 
 const base = { titleJa: '業務システムエンジニア' }
 
@@ -30,6 +30,16 @@ describe('experienceItemSchema', () => {
 describe('splitTags', () => {
   it('読点とカンマで分け、空と重複を除く', () => {
     expect(splitTags('C#, Oracle、 SQL,,C#')).toEqual(['C#', 'Oracle', 'SQL'])
+  })
+})
+
+describe('splitLines', () => {
+  it('1 行に 1 つにし、空行と行頭の記号を除く', () => {
+    expect(splitLines('- 設計を担当\n\n・ テストを整備\n  レビュー  ')).toEqual([
+      '設計を担当',
+      'テストを整備',
+      'レビュー',
+    ])
   })
 })
 

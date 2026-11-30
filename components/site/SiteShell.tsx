@@ -13,11 +13,11 @@ const NAV = [
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className={`${fontVariables} relative min-h-screen overflow-clip bg-[#fbfafd] text-[#111114]`}
+      className={`${fontVariables} relative min-h-screen overflow-clip bg-[#fbfafd] text-[#111114] print:bg-white`}
       style={{ fontFamily: "var(--font-inter), var(--font-sans), 'Hiragino Sans', sans-serif" }}
     >
       <GlowBackground />
-      <header className="relative mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-4 pt-8 sm:px-8 lg:px-12">
+      <header className="relative mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-4 pt-8 sm:px-8 lg:px-12 print:hidden">
         <Link href="/" aria-label="Hosokawa Lab ホームへ">
           <Image
             src="/logo-lockup.svg"

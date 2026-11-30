@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { saveExperiences } from '@/app/admin/experience/actions'
-import { splitTags } from '@/lib/experience/schema'
+import { splitLines, splitTags } from '@/lib/experience/schema'
 import { FieldError, Notice, btnGhost, btnPrimary, cardClass, inputClass, labelClass } from './ui'
 
 export type ExperienceDraft = {
@@ -17,6 +17,9 @@ export type ExperienceDraft = {
   descEn: string
   /** カンマ区切り */
   tags: string
+  location: string
+  /** 1 行に 1 つ */
+  bullets: string
 }
 
 const empty: ExperienceDraft = {
@@ -29,6 +32,8 @@ const empty: ExperienceDraft = {
   descJa: '',
   descEn: '',
   tags: '',
+  location: '',
+  bullets: '',
 }
 
 export default function ExperienceForm({ initial }: { initial: ExperienceDraft[] }) {
@@ -50,7 +55,11 @@ export default function ExperienceForm({ initial }: { initial: ExperienceDraft[]
   const save = () =>
     start(async () => {
       const res = await saveExperiences({
-        experiences: items.map((x) => ({ ...x, tags: splitTags(x.tags) })),
+        experiences: items.map((x) => ({
+          ...x,
+          tags: splitTags(x.tags),
+          bullets: splitLines(x.bullets),
+        })),
       })
       setErrors(res.ok ? {} : (res.fieldErrors ?? {}))
       setMessage(
@@ -72,7 +81,10 @@ export default function ExperienceForm({ initial }: { initial: ExperienceDraft[]
     opts: { placeholder?: string; multiline?: boolean } = {}
   ) => {
     const id = `exp-${key}-${i}`
-    const err = errors[`experiences.${i}.${key}`]
+    // 箇条書きやタグは「experiences.0.bullets.2」のように行ごとのエラーになるので、先頭のものを出す
+    const prefix = `experiences.${i}.${key}`
+    const err =
+      errors[prefix] ?? Object.entries(errors).find(([k]) => k.startsWith(`${prefix}.`))?.[1]
     return (
       <div>
         <label className={labelClass} htmlFor={id}>
@@ -154,6 +166,14 @@ export default function ExperienceForm({ initial }: { initial: ExperienceDraft[]
           {field(i, 'descJa', '仕事の内容', { multiline: true })}
           {field(i, 'descEn', '仕事の内容（英語・任意）', { multiline: true })}
           {field(i, 'tags', '使った技術（カンマ区切り）', { placeholder: '例：C#, Oracle, SQL' })}
+          <div className="border-surface-200 flex flex-col gap-4 border-t pt-4">
+            <p className="text-ink-600 text-xs font-bold">履歴書（/cv）だけに出す項目</p>
+            {field(i, 'location', '勤務地（任意）', { placeholder: '例：東京・リモート' })}
+            {field(i, 'bullets', 'やったこと（1行に1つ・任意）', {
+              multiline: true,
+              placeholder: '例：受発注システムの設計と実装を担当',
+            })}
+          </div>
           <p className="text-ink-600 text-xs">
             英語の欄が空のときは、英語表示でも日本語を出します。
           </p>

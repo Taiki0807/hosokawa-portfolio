@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 
 // 独自のレイアウトを持つページでは公開ナビを出さない（ホームと成果物はデザイン「Grid & Glow」の外枠を使う）
-const HIDDEN_PREFIXES = ['/login', '/forbidden', '/admin', '/projects']
+const HIDDEN_PREFIXES = ['/login', '/forbidden', '/admin', '/projects', '/cv']
 const HIDDEN_PATHS = ['/']
 
 const ResponsiveNav = () => {
