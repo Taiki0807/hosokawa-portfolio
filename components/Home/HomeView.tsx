@@ -6,7 +6,6 @@ import { HOME_COPY, type Lang } from '@/config/home'
 import { formatPeriod } from '@/lib/experience/format'
 import { contact } from '@/data'
 import GlowBackground from '@/components/site/GlowBackground'
-import SiteFooter from '@/components/site/SiteFooter'
 import ProjectCard from '@/components/projects/ProjectCard'
 import type { ProjectCardData } from '@/lib/project-card-types'
 
@@ -623,8 +622,6 @@ export default function HomeView({ data }: { data: HomeData }) {
           </section>
         </main>
       </div>
-
-      <SiteFooter tagline={t.footTag} />
     </div>
   )
 }

@@ -30,7 +30,6 @@ export const HOME_COPY = {
     sending: '送信しています…',
     sent: '送信しました。ありがとうございます！',
     sendError: '送信に失敗しました。時間をおいて再度お試しください。',
-    footTag: '幅広い知識を掛け合わせるエンジニア',
     csvSections: {
       experience: '職務経歴',
       skill: 'スキル',
@@ -64,7 +63,6 @@ export const HOME_COPY = {
     sending: 'Sending…',
     sent: 'Sent. Thank you!',
     sendError: 'Could not send. Please try again later.',
-    footTag: 'An engineer who combines broad knowledge',
     csvSections: {
       experience: 'Experience',
       skill: 'Skill',
