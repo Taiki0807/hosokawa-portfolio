@@ -1,6 +1,6 @@
 import Avatar from '@/components/ui/Avatar'
 import SignOutButton from '@/components/admin/SignOutButton'
-import { PageHeader, btnSecondary, cardClass } from '@/components/admin/ui'
+import { PageHeader, cardClass } from '@/components/admin/ui'
 import { requireOwnerPage } from '@/lib/auth/require-owner'
 import { parseAllowlist } from '@/lib/auth/allowlist'
 
@@ -53,24 +53,6 @@ export default async function AccountPage() {
           </p>
         </section>
 
-        <section
-          className={`${cardClass} flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8`}
-        >
-          <div>
-            <h2 className="text-ink-950 text-lg font-black">データのエクスポート</h2>
-            <p className="text-ink-600 mt-1 text-xs leading-[1.8]">
-              学習・開発ログの全件を、JSON または Markdown でバックアップできます。
-            </p>
-          </div>
-          <div className="flex gap-2.5">
-            <a className={btnSecondary} href="/api/admin/export?format=json" download>
-              JSON
-            </a>
-            <a className={btnSecondary} href="/api/admin/export?format=md" download>
-              Markdown
-            </a>
-          </div>
-        </section>
       </div>
     </>
   )

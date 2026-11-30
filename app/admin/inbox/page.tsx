@@ -4,7 +4,7 @@ import InquiryActions from '@/components/admin/InquiryActions'
 import { PageHeader, btnPrimary, cardClass } from '@/components/admin/ui'
 import { getDb } from '@/lib/db/client'
 import { contactMessages } from '@/lib/db/schema'
-import { toJstDate } from '@/lib/learning/date'
+import { toJstDate } from '@/lib/date'
 
 type Filter = 'open' | 'done' | 'spam' | 'all'
 type Props = { searchParams: Promise<{ filter?: string; id?: string }> }

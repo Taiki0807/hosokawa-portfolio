@@ -6,11 +6,11 @@ test('お問い合わせは保存され、受信箱に表示される（メー�
   baseURL,
 }) => {
   await page.goto('/#contact')
-  await page.getByLabel('Name').fill('e2e 送信者')
-  await page.getByLabel('Email').fill('sender@example.com')
-  await page.getByLabel('Subject').fill('e2e からの問い合わせ')
-  await page.getByLabel('Message').fill('テストのメッセージです。')
-  await page.getByRole('button', { name: /Send message/i }).click()
+  await page.getByLabel('お名前').fill('e2e 送信者')
+  await page.getByLabel('メールアドレス').fill('sender@example.com')
+  await page.getByLabel('件名').fill('e2e からの問い合わせ')
+  await page.getByLabel('メッセージ', { exact: true }).fill('テストのメッセージです。')
+  await page.getByRole('button', { name: /メッセージを送信/ }).click()
   await expect(page.getByText('送信しました。ありがとうございます！')).toBeVisible()
 
   const ctx = await browser.newContext()

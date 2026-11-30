@@ -31,4 +31,3 @@ export async function hitRateLimit(
   return (inserted[0]?.count ?? 1) <= limit
 }
 
-export const AI_RATE_LIMIT = { limit: 10, windowSeconds: 60 * 60 }

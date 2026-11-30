@@ -3,7 +3,7 @@ import { and, desc, eq } from 'drizzle-orm'
 import { getDb } from '@/lib/db/client'
 import { posts, type PostKind } from '@/lib/db/schema'
 import { CACHE_TAGS, cacheKey } from '@/lib/cache-tags'
-import { toJstDate } from '@/lib/learning/date'
+import { toJstDate } from '@/lib/date'
 import {
   getAllNotes,
   getAllPosts,

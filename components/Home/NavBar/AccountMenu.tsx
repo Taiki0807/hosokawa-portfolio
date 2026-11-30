@@ -89,11 +89,11 @@ export default function AccountMenu({ login, image, openInquiries, variant = 'si
               </Link>
               <Link
                 role="menuitem"
-                href="/admin/learning/new"
+                href="/admin/works/new?kind=blog"
                 className={item}
                 onClick={() => setOpen(false)}
               >
-                記録を書く
+                記事を書く
               </Link>
             </>
           )}

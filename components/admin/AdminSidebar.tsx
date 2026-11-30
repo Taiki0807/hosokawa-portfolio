@@ -8,14 +8,6 @@ type Item = { href: string; label: string; badge?: number; exact?: boolean }
 const GROUPS: { label?: string; items: Item[] }[] = [
   { items: [{ href: '/admin', label: '概要', exact: true }] },
   {
-    label: 'ログ',
-    items: [
-      { href: '/admin/learning/new', label: '記録を書く', exact: true },
-      { href: '/admin/learning', label: '記録一覧' },
-      { href: '/admin/review', label: 'AIレビュー' },
-    ],
-  },
-  {
     label: 'コンテンツ',
     items: [
       { href: '/admin/works', label: '成果物・ブログ' },
@@ -26,8 +18,6 @@ const GROUPS: { label?: string; items: Item[] }[] = [
   {
     label: '設定',
     items: [
-      { href: '/admin/settings/goals', label: '目標と資格' },
-      { href: '/admin/settings/publish', label: '公開とAIの設定' },
       { href: '/admin/settings/account', label: 'アカウント' },
     ],
   },
@@ -35,9 +25,6 @@ const GROUPS: { label?: string; items: Item[] }[] = [
 
 function isActive(pathname: string, item: Item) {
   if (item.exact) return pathname === item.href
-  if (item.href === '/admin/learning') {
-    return pathname === '/admin/learning' || /^\/admin\/learning\/\d+/.test(pathname)
-  }
   return pathname === item.href || pathname.startsWith(`${item.href}/`)
 }
 
@@ -84,10 +71,10 @@ export default function AdminSidebar({ openInquiries }: { openInquiries: number 
         </div>
       ))}
       <Link
-        href="/admin/learning/new"
+        href="/admin/works/new?kind=project"
         className="text-ink-950 mt-[18px] hidden items-center justify-center gap-2 rounded-[14px] bg-lime-500 px-4 py-3.5 text-[13px] font-black lg:flex"
       >
-        ＋ 記録を書く
+        ＋ 成果物を登録
       </Link>
     </nav>
   )

@@ -27,7 +27,7 @@ test('URL 名にリンクを入れても案内に従って保存でき、公開�
   const link = page.getByRole('link', { name: /サイトを見る/ })
   await expect(link).toHaveAttribute('href', 'https://example.com/e2e')
 
-  // ホームの Featured project に、入れたアイコンで出る
+  // ホームの成果物一覧に、入れたアイコンで出る
   await page.goto('/')
   const card = page.locator('#projects a', { hasText: 'E2E の成果物' })
   await expect(card.getByText('🎮')).toBeVisible()
@@ -46,4 +46,25 @@ test('つみノートは管理画面（D1）の記事として表示され、編
   )
   await page.goto('/admin/works?kind=project')
   await expect(page.getByText('つみノート', { exact: true })).toBeVisible()
+})
+
+test('ホームは日本語と英語を切り替えられ、選んだ言語を覚えている', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 2, name: /初めまして/ })).toBeVisible()
+  await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'EN' }).click()
+  await expect(page.getByRole('heading', { level: 2, name: /Hi, I'm/ })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 2, name: /Hi, I'm/ })).toBeVisible()
+  await page.getByRole('group', { name: 'Language' }).getByRole('button', { name: 'JA' }).click()
+  await expect(page.getByRole('heading', { level: 2, name: /初めまして/ })).toBeVisible()
+})
+
+test('履歴書 CSV をダウンロードできる', async ({ page }) => {
+  await page.goto('/')
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: '履歴書 CSV' }).click(),
+  ])
+  expect(download.suggestedFilename()).toBe('hosokawa_resume_ja.csv')
 })
