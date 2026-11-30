@@ -1,28 +1,9 @@
 export const NavLinks = [
-  {
-    name: 'Home',
-    href: '/#home',
-  },
-  {
-    name: 'About',
-    href: '/#about',
-  },
-  {
-    name: 'Skills',
-    href: '/#skills',
-  },
-  {
-    name: 'Log',
-    href: '/#learning',
-  },
-  {
-    name: 'Projects',
-    href: '/#projects',
-  },
-  {
-    name: 'Blog',
-    href: '/#blog',
-  },
+  { name: 'About', href: '/#about' },
+  { name: 'Experience', href: '/#experience' },
+  { name: 'Skills', href: '/#skills' },
+  { name: 'Certifications', href: '/#certs' },
+  { name: 'Projects', href: '/#projects' },
 ]
 
 export const ContactLink = {

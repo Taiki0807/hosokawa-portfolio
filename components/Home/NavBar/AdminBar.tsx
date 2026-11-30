@@ -8,8 +8,8 @@ export default function AdminBar() {
         <Link href="/admin" className="underline">
           管理画面へ
         </Link>
-        <Link href="/admin/learning/new" className="underline">
-          記録を書く
+        <Link href="/admin/works/new?kind=blog" className="underline">
+          記事を書く
         </Link>
       </span>
     </div>

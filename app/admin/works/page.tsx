@@ -5,7 +5,7 @@ import { PageHeader, StatusPill, btnGhost, btnPrimary, cardClass } from '@/compo
 import { getDb } from '@/lib/db/client'
 import { posts, POST_KINDS, type PostKind } from '@/lib/db/schema'
 import { getAllNotes, getAllPosts, getAllProjects } from '@/lib/content'
-import { toJstDate } from '@/lib/learning/date'
+import { toJstDate } from '@/lib/date'
 
 const TABS: { value: PostKind; label: string; base: string; dir: string }[] = [
   { value: 'project', label: '成果物', base: '/projects', dir: 'projects' },

@@ -21,8 +21,8 @@ export default function NotFound() {
         >
           ホームへ戻る
         </Link>
-        <Link href="/#learning" className={secondary}>
-          学習・開発ログを見る
+        <Link href="/#projects" className={secondary}>
+          成果物を見る
         </Link>
         <Link href="/blog" className={secondary}>
           ブログを読む

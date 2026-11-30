@@ -18,11 +18,9 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "tsx --env-file-if-exists=.env.local scripts/db-migrate-local.ts",
     "db:migrate:d1": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs migrate",
-    "db:check:d1": "tsx --env-file-if-exists=.env.local scripts/d1-check.ts",
-    "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts"
+    "db:check:d1": "tsx --env-file-if-exists=.env.local scripts/d1-check.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.133.0",
     "@aws-sdk/client-s3": "^3.1151.0",
     "@aws-sdk/s3-request-presigner": "^3.1151.0",
     "@react-three/fiber": "^9.8.0",
@@ -32,7 +30,6 @@
     "next": "16.2.7",
     "next-auth": "5.0.0-beta.32",
     "next-mdx-remote": "^6.0.0",
-    "openai": "^7.33.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-icon": "^1.0.0",

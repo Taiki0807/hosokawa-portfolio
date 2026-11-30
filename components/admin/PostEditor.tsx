@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState, useTransition } from 'react'
-import NoteMarkdown from '@/components/learning/NoteMarkdown'
+import NoteMarkdown from '@/components/posts/NoteMarkdown'
 import { deletePost, savePost } from '@/app/admin/works/actions'
 import type { PostKind } from '@/lib/db/schema'
 import { isImageIcon, normalizeSlug } from '@/lib/admin/post-schema'

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import NoteMarkdown from '@/components/learning/NoteMarkdown'
+import NoteMarkdown from '@/components/posts/NoteMarkdown'
 import { isAllowedLinkHref } from '@/lib/admin/post-schema'
 import { publishedDateOf, readingTimeOf, type DbPost } from '@/lib/posts'
 

@@ -7,8 +7,9 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 
-// 独自のレイアウトを持つページでは公開ナビを出さない
+// 独自のレイアウトを持つページでは公開ナビを出さない（ホームは左の自己紹介欄にナビがある）
 const HIDDEN_PREFIXES = ['/login', '/forbidden', '/admin']
+const HIDDEN_PATHS = ['/']
 
 const ResponsiveNav = () => {
   const [showNav, setSnowNav] = useState(false)
@@ -19,7 +20,11 @@ const ResponsiveNav = () => {
   const openNavHandler = () => setSnowNav(true)
   const closeNavHandler = () => setSnowNav(false)
 
-  if (HIDDEN_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return null
+  if (
+    HIDDEN_PATHS.includes(pathname) ||
+    HIDDEN_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+  )
+    return null
 
   return (
     <>
