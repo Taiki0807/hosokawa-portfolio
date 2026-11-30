@@ -3,6 +3,7 @@ import journal from '../drizzle/meta/_journal.json'
 // unstable_cache / revalidateTag / updateTag で使うタグ
 export const CACHE_TAGS = {
   skills: 'skills',
+  experience: 'experience',
   posts: 'posts',
 } as const
 

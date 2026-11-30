@@ -30,4 +30,3 @@ export async function hitRateLimit(
   ])
   return (inserted[0]?.count ?? 1) <= limit
 }
-

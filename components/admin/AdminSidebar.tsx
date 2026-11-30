@@ -11,15 +11,14 @@ const GROUPS: { label?: string; items: Item[] }[] = [
     label: 'コンテンツ',
     items: [
       { href: '/admin/works', label: '成果物・ブログ' },
+      { href: '/admin/experience', label: '職務経歴' },
       { href: '/admin/skills', label: 'スキル・資格' },
     ],
   },
   { label: '受信', items: [{ href: '/admin/inbox', label: 'お問い合わせ' }] },
   {
     label: '設定',
-    items: [
-      { href: '/admin/settings/account', label: 'アカウント' },
-    ],
+    items: [{ href: '/admin/settings/account', label: 'アカウント' }],
   },
 ]
 

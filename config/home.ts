@@ -1,5 +1,5 @@
 // ホーム（ポートフォリオ）の文言と、DB にない内容。デザイン「Grid & Glow」に合わせる
-// スキル・資格・成果物は D1 / MDX から読む（管理画面で編集できる）
+// 職務経歴・スキル・資格・成果物は D1 / MDX から読む（管理画面で編集できる）
 
 export type Lang = 'ja' | 'en'
 
@@ -75,33 +75,6 @@ export const HOME_COPY = {
 } as const
 
 export type HomeCopy = (typeof HOME_COPY)[Lang]
-
-/**
- * 職務経歴。期間・会社名は本人が決める値なので、未設定（null）なら表示しない
- * period は 'YYYY-MM'（end が null なら「現在」）
- */
-export type ExperienceItem = {
-  start: string | null
-  end: string | null
-  title: Record<Lang, string>
-  org: Record<Lang, string> | null
-  desc: Record<Lang, string>
-  tags: string[]
-}
-
-export const EXPERIENCE: ExperienceItem[] = [
-  {
-    start: null,
-    end: null,
-    title: { ja: '業務システムエンジニア', en: 'Business Systems Engineer' },
-    org: null,
-    desc: {
-      ja: 'C#とOracleを用いた業務システムの開発・保守。SQLによるデータ操作やDB管理、Pythonでの業務ツール開発を担当。',
-      en: 'Develop and maintain business systems with C# and Oracle; SQL data operations, database management and Python tooling.',
-    },
-    tags: ['C#', 'Oracle', 'Python', 'SQL'],
-  },
-]
 
 /** 成果物カードの見た目と英語の文言（slug ごと）。ないものは既定の色と、記事の文言を使う */
 export type ProjectStyle = {

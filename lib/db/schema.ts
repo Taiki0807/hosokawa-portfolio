@@ -50,6 +50,29 @@ export const certifications = sqliteTable('certification', {
 })
 
 // ============================================
+// 職務経歴（ホームの Experience）
+// ============================================
+
+export const experiences = sqliteTable('experience', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  // 'YYYY-MM'。開始が空なら期間を表示しない。終了が空なら「現在」
+  startOn: text('start_on'),
+  endOn: text('end_on'),
+  titleJa: text('title_ja').notNull(),
+  titleEn: text('title_en').notNull().default(''),
+  orgJa: text('org_ja').notNull().default(''),
+  orgEn: text('org_en').notNull().default(''),
+  descJa: text('desc_ja').notNull().default(''),
+  descEn: text('desc_en').notNull().default(''),
+  tags: text('tags', { mode: 'json' })
+    .$type<string[]>()
+    .notNull()
+    .default(sql`'[]'`),
+  sort: integer('sort').notNull().default(0),
+  ...timestamps,
+})
+
+// ============================================
 // 管理画面から書く記事（既存 MDX と並べて表示）
 // ============================================
 

@@ -52,7 +52,6 @@ export default async function AccountPage() {
             （カンマ区切り）を変更し、再デプロイしてください。外したアカウントは、次のアクセスから拒否されます。
           </p>
         </section>
-
       </div>
     </>
   )

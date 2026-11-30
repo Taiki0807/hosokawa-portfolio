@@ -1,6 +1,7 @@
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import HomeView, { type HomeData } from '@/components/Home/HomeView'
 import { getSkillsAndCertifications } from '@/lib/skills/queries'
+import { getExperiences } from '@/lib/experience/queries'
 import { getMergedProjects } from '@/lib/posts'
 import { PROJECT_FALLBACK_COLORS, PROJECT_STYLES } from '@/config/home'
 import { about } from '@/data'
@@ -26,9 +27,10 @@ function monthLabel(date: string | null) {
 const statOf = (label: string) => about.stats.find((s) => s.label === label)?.number
 
 const Home = async () => {
-  const [{ skills, certifications }, projects] = await Promise.all([
+  const [{ skills, certifications }, projects, experience] = await Promise.all([
     getSkillsAndCertifications(),
     getMergedProjects(),
+    getExperiences(),
   ])
 
   const certs = certifications.map((c) => ({
@@ -49,6 +51,15 @@ const Home = async () => {
   const tech = statOf('使用技術')
 
   const data: HomeData = {
+    // 英語の欄が空なら日本語を出す
+    experience: experience.map((e) => ({
+      startOn: e.startOn,
+      endOn: e.endOn,
+      title: { ja: e.titleJa, en: e.titleEn || e.titleJa },
+      org: e.orgJa ? { ja: e.orgJa, en: e.orgEn || e.orgJa } : null,
+      desc: { ja: e.descJa, en: e.descEn || e.descJa },
+      tags: e.tags,
+    })),
     skills: skills.map((s) => ({
       name: s.name,
       description: s.description,

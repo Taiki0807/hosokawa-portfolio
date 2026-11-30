@@ -3,10 +3,19 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
-import { EXPERIENCE, HOME_COPY, type Lang } from '@/config/home'
+import { HOME_COPY, type Lang } from '@/config/home'
+import { formatPeriod } from '@/lib/experience/format'
 import { contact } from '@/data'
 
 export type HomeData = {
+  experience: {
+    startOn: string | null
+    endOn: string | null
+    title: Record<Lang, string>
+    org: Record<Lang, string> | null
+    desc: Record<Lang, string>
+    tags: string[]
+  }[]
   skills: { name: string; description: string; practical: boolean }[]
   certs: {
     name: string
@@ -59,12 +68,6 @@ function ArrowUpRight({ size = 14 }: { size?: number }) {
   )
 }
 
-function periodOf(start: string | null, end: string | null, present: string) {
-  if (!start) return null
-  const fmt = (d: string) => d.replace('-', '.')
-  return `${fmt(start)} — ${end ? fmt(end) : present}`
-}
-
 /** 履歴書 CSV（Excel で文字化けしないよう BOM 付き UTF-8） */
 function downloadResumeCsv(lang: Lang, data: HomeData) {
   const t = HOME_COPY[lang]
@@ -77,12 +80,12 @@ function downloadResumeCsv(lang: Lang, data: HomeData) {
     '',
     `${t.role} / ${contact.email} / ${contact.github.replace('https://', '')}`,
   ])
-  for (const e of EXPERIENCE) {
+  for (const e of data.experience) {
     rows.push([
       t.csvSections.experience,
       e.title[lang],
       e.org?.[lang] ?? '',
-      periodOf(e.start, e.end, t.present) ?? '',
+      formatPeriod(e.startOn, e.endOn, t.present) ?? '',
       `${e.desc[lang]} (${e.tags.join(', ')})`,
     ])
   }
@@ -448,43 +451,45 @@ export default function HomeView({ data }: { data: HomeData }) {
             <p className="text-base leading-[1.9] text-[#44445a]">{t.about}</p>
           </section>
 
-          <section id="experience" className="flex scroll-mt-8 flex-col gap-3">
-            <h3 className="mb-2 text-xs font-bold tracking-[.14em] text-[#6d28d9]">{t.hExp}</h3>
-            {EXPERIENCE.map((e, i) => {
-              const period = periodOf(e.start, e.end, t.present)
-              return (
-                <div
-                  key={i}
-                  className={`hl-row grid grid-cols-1 gap-2 rounded-2xl border border-transparent p-5 ${
-                    period ? 'sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-5' : ''
-                  }`}
-                >
-                  {period ? (
-                    <div className="pt-1 text-xs text-[#6b6b80]" style={mono}>
-                      {period}
-                    </div>
-                  ) : null}
-                  <div className="flex flex-col gap-2">
-                    <div className="text-[17px] font-bold">
-                      {e.title[lang]}
-                      {e.org ? <span className="text-[#6d28d9]"> · {e.org[lang]}</span> : null}
-                    </div>
-                    <p className="text-sm leading-[1.75] text-[#55556a]">{e.desc[lang]}</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {e.tags.map((tg) => (
-                        <span
-                          key={tg}
-                          className="rounded-full bg-[#efe7ff] px-2.5 py-1 text-xs font-semibold text-[#6d28d9]"
-                        >
-                          {tg}
-                        </span>
-                      ))}
+          {data.experience.length > 0 ? (
+            <section id="experience" className="flex scroll-mt-8 flex-col gap-3">
+              <h3 className="mb-2 text-xs font-bold tracking-[.14em] text-[#6d28d9]">{t.hExp}</h3>
+              {data.experience.map((e, i) => {
+                const period = formatPeriod(e.startOn, e.endOn, t.present)
+                return (
+                  <div
+                    key={i}
+                    className={`hl-row grid grid-cols-1 gap-2 rounded-2xl border border-transparent p-5 ${
+                      period ? 'sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-5' : ''
+                    }`}
+                  >
+                    {period ? (
+                      <div className="pt-1 text-xs text-[#6b6b80]" style={mono}>
+                        {period}
+                      </div>
+                    ) : null}
+                    <div className="flex flex-col gap-2">
+                      <div className="text-[17px] font-bold">
+                        {e.title[lang]}
+                        {e.org ? <span className="text-[#6d28d9]"> · {e.org[lang]}</span> : null}
+                      </div>
+                      <p className="text-sm leading-[1.75] text-[#55556a]">{e.desc[lang]}</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {e.tags.map((tg) => (
+                          <span
+                            key={tg}
+                            className="rounded-full bg-[#efe7ff] px-2.5 py-1 text-xs font-semibold text-[#6d28d9]"
+                          >
+                            {tg}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-              )
-            })}
-          </section>
+                )
+              })}
+            </section>
+          ) : null}
 
           {skillGroups.length > 0 ? (
             <section id="skills" className="flex scroll-mt-8 flex-col gap-5">

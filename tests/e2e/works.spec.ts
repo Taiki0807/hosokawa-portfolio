@@ -68,3 +68,37 @@ test('履歴書 CSV をダウンロードできる', async ({ page }) => {
   ])
   expect(download.suggestedFilename()).toBe('hosokawa_resume_ja.csv')
 })
+
+test('職務経歴を管理画面で追加・並べ替えすると、ホームに期間と会社名つきで出る', async ({
+  page,
+  ownerContext,
+}) => {
+  void ownerContext
+  await page.goto('/admin/experience')
+  // マイグレーションで移した 1 件
+  await expect(page.getByLabel('役職', { exact: true }).first()).toHaveValue(
+    '業務システムエンジニア'
+  )
+
+  await page.getByRole('button', { name: '＋ 経歴を追加' }).click()
+  const second = page.locator('section').filter({ hasText: '（役職未入力）' })
+  await second.getByLabel('開始（YYYY-MM）').fill('2020-04')
+  await second.getByLabel('終了（YYYY-MM・空なら「現在」）').fill('2019-03')
+  await second.getByLabel('役職', { exact: true }).fill('E2E エンジニア')
+  await page.getByRole('button', { name: '変更を保存' }).first().click()
+  await expect(page.getByText('終了は開始より後にしてください')).toBeVisible()
+
+  const added = page.locator('section').filter({ hasText: 'E2E エンジニア' })
+  await added.getByLabel('終了（YYYY-MM・空なら「現在」）').fill('2022-03')
+  await added.getByLabel('会社名（任意）').fill('E2E 株式会社')
+  await added.getByLabel('使った技術（カンマ区切り）').fill('Go, AWS')
+  await page.getByRole('button', { name: 'E2E エンジニアを上へ' }).click()
+  await page.getByRole('button', { name: '変更を保存' }).first().click()
+  await expect(page.getByText('保存しました。')).toBeVisible()
+
+  await page.goto('/')
+  const rows = page.locator('#experience .hl-row')
+  await expect(rows.first()).toContainText('E2E エンジニア · E2E 株式会社')
+  await expect(rows.first()).toContainText('2020.04 — 2022.03')
+  await expect(rows.nth(1)).toContainText('業務システムエンジニア')
+})

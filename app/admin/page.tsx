@@ -8,7 +8,8 @@ import { posts } from '@/lib/db/schema'
 
 export default async function AdminOverviewPage() {
   const owner = await requireOwnerPage()
-  const sumWhen = (cond: ReturnType<typeof sql>) => sql<number>`coalesce(sum(case when ${cond} then 1 else 0 end), 0)`
+  const sumWhen = (cond: ReturnType<typeof sql>) =>
+    sql<number>`coalesce(sum(case when ${cond} then 1 else 0 end), 0)`
   const [[row], openInquiries] = await Promise.all([
     getDb()
       .select({
