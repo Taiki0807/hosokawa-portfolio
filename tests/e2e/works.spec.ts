@@ -102,3 +102,15 @@ test('職務経歴を管理画面で追加・並べ替えすると、ホーム�
   await expect(rows.first()).toContainText('2020.04 — 2022.03')
   await expect(rows.nth(1)).toContainText('業務システムエンジニア')
 })
+
+test('PC 幅では左の自己紹介が固定され、右だけがスクロールする', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await page.mouse.wheel(0, 1800)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000)
+  const top = await page.evaluate(
+    () => document.querySelector('header')!.getBoundingClientRect().top
+  )
+  expect(top).toBe(0)
+  await expect(page.getByRole('heading', { name: 'Hosokawa', level: 1 })).toBeInViewport()
+})
