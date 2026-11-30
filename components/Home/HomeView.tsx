@@ -306,7 +306,7 @@ export default function HomeView({ data }: { data: HomeData }) {
 
   return (
     <div
-      className="relative min-h-screen overflow-hidden bg-[#fbfafd] text-[#111114]"
+      className="relative min-h-screen overflow-clip bg-[#fbfafd] text-[#111114]"
       style={{ fontFamily: "var(--font-inter), var(--font-sans), 'Hiragino Sans', sans-serif" }}
     >
       <div className="hl-fluid" aria-hidden="true">
