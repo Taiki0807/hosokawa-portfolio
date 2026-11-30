@@ -1,18 +1,10 @@
-import { Inter, JetBrains_Mono } from 'next/font/google'
 import HomeView, { type HomeData } from '@/components/Home/HomeView'
 import { getSkillsAndCertifications } from '@/lib/skills/queries'
 import { getExperiences } from '@/lib/experience/queries'
 import { getMergedProjects } from '@/lib/posts'
-import { PROJECT_FALLBACK_COLORS, PROJECT_STYLES } from '@/config/home'
 import { about } from '@/data'
-import { isAllowedImageUrl } from '@/lib/r2'
-
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
-const mono = JetBrains_Mono({
-  variable: '--font-jetbrains',
-  subsets: ['latin'],
-  weight: ['400', '500'],
-})
+import { fontVariables } from '@/lib/fonts'
+import { toProjectCard } from '@/lib/project-cards'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -68,31 +60,11 @@ const Home = async () => {
     certs,
     latestCert: latest ? { name: latest.name, issuer: latest.issuer, date: latest.date } : null,
     statsPill: years && tech ? `${years} years · ${tech} tech` : null,
-    projects: projects.map((p, i) => {
-      const style = PROJECT_STYLES[p.slug]
-      const colors = style ?? PROJECT_FALLBACK_COLORS[i % PROJECT_FALLBACK_COLORS.length]
-      return {
-        slug: p.slug,
-        title: { ja: p.title, en: style?.title?.en ?? p.title },
-        desc: { ja: p.description, en: style?.desc?.en ?? p.description },
-        label: style?.label ?? { ja: p.tags[0] ?? p.title, en: p.tags[0] ?? p.title },
-        meta: style?.meta ?? '',
-        bg: colors.bg,
-        fg: colors.fg,
-        tags: p.tags,
-        // 見た目が決まっていない成果物は、管理画面で入れたアイコンを見出しに添える
-        icon:
-          style || !p.icon
-            ? null
-            : p.icon.startsWith('/') || isAllowedImageUrl(p.icon)
-              ? { image: p.icon }
-              : { text: p.icon },
-      }
-    }),
+    projects: projects.map(toProjectCard),
   }
 
   return (
-    <div className={`${inter.variable} ${mono.variable}`}>
+    <div className={fontVariables}>
       <HomeView data={data} />
     </div>
   )
